@@ -10,6 +10,12 @@ MOD_PATH=$(openssl version -a 2>/dev/null | sed -n 's/.*MODULESDIR: "\([^"]*\)".
 #MULTIARCH=$(gcc -print-multiarch 2>/dev/null || dpkg-architecture -qDEB_HOST_MULTIARCH 2>/dev/null)
 #LIBDIR="/usr/lib/${MULTIARCH}"
 
+if [ "${GETPM}" == "dnf" ]; then
+  if ls /opt/rh/gcc-toolset-*/enable >/dev/null 2>&1; then
+    source $(ls -1 /opt/rh/gcc-toolset-*/enable | sort -V | tail -1)
+  fi
+fi
+
 LIBCRYPTO=""
 for candidate in \
   /usr/lib64/libcrypto.so \
