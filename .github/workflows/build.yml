@@ -156,7 +156,14 @@ jobs:
           gem install fpm --no-document
 
       - name: Build gost-engine from upstream master commit
-        run: bash scripts/build.sh
+        run: |
+          set -eu
+          case "${{ matrix.distro }}" in
+            almalinux) export GETPM=dnf ;;
+            debian) export GETPM=apt-get ;;
+            arch) export GETPM=pacman ;;
+          esac
+          bash scripts/build.sh
 
       - name: Test
         run: bash scripts/test.sh
